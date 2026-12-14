@@ -1,0 +1,12 @@
+# File yang tidak perlu diunggah saat deploy via Vercel CLI
+node_modules
+dist
+.claude
+.env
+.env.*
+!.env.example
+*.log
+dev-dist
+.vercel
+.netlify
+lighthouse-*
