@@ -1,5 +1,5 @@
 import type { Plugin } from 'vite';
-import { ROUTES_META, type RouteMeta } from '../src/config/seo.ts';
+import { NOT_FOUND_META, ROUTES_META, type RouteMeta } from '../src/config/seo.ts';
 
 /**
  * Plugin SEO WebBooth.
@@ -9,6 +9,8 @@ import { ROUTES_META, type RouteMeta } from '../src/config/seo.ts';
  * - build: membuat salinan HTML per rute (booth.html, privasi.html, ...) dengan meta masing-masing,
  *   plus sitemap.xml dan robots.txt dari SITE_URL. Hosting (Vercel cleanUrls / Netlify pretty URLs)
  *   menyajikan /booth dari booth.html, sehingga preview link selalu memakai meta yang tepat.
+ * - 404.html: disajikan hosting untuk alamat yang tidak ada, dengan status HTTP 404 asli (bukan
+ *   "soft 404"). Isinya app yang sama, jadi router menampilkan halaman 404 WebBooth.
  */
 export function seoPlugin(siteUrl: string): Plugin {
   const site = siteUrl.replace(/\/+$/, '');
@@ -49,6 +51,8 @@ export function seoPlugin(siteUrl: string): Plugin {
         if (meta.path === '/') continue;
         this.emitFile({ type: 'asset', fileName: `${meta.path.slice(1)}.html`, source: fill(template, meta) });
       }
+      // Canonical 404 diarahkan ke beranda; halaman ini sendiri noindex.
+      this.emitFile({ type: 'asset', fileName: '404.html', source: fill(template, { ...NOT_FOUND_META, path: '/' }) });
       index.source = fill(template, home);
 
       const today = new Date().toISOString().slice(0, 10);

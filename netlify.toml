@@ -3,11 +3,8 @@
   command = "npm run build"
   publish = "dist"
 
-# Netlify otomatis menyajikan /booth dari booth.html (pretty URLs). Sisanya jatuh ke SPA.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Netlify otomatis menyajikan /booth dari booth.html (pretty URLs), dan 404.html
+# (dibuat saat build) untuk alamat yang tidak ada, dengan status 404 asli.
 
 [[headers]]
   for = "/*"

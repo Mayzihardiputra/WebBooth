@@ -126,7 +126,7 @@ Analytics hanya mengirim event `mulai_foto`, `foto_selesai`, `upload_foto`, `dow
 4. Klik **Deploy**.
 
 `vercel.json` sudah berisi:
-- `cleanUrls` + rewrite SPA, jadi `/booth`, `/privasi`, `/ketentuan` tidak 404 saat di-refresh, dan rute tak dikenal jatuh ke halaman 404 aplikasi.
+- `cleanUrls`, jadi `/booth`, `/privasi`, `/ketentuan` disajikan dari file HTML masing-masing (tidak 404 saat di-refresh). Alamat yang tidak ada disajikan dari `404.html` dengan status 404 asli, dan menampilkan halaman 404 aplikasi.
 - Header keamanan: `Permissions-Policy: camera=(self), ...`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY`, `Strict-Transport-Security`.
 - Cache 1 tahun untuk `/assets/*` (nama file ber-hash), dan tanpa cache untuk service worker.
 
@@ -142,7 +142,7 @@ Analytics hanya mengirim event `mulai_foto`, `foto_selesai`, `upload_foto`, `dow
 
 ## Deploy ke Netlify
 
-`netlify.toml` sudah disiapkan (build, redirect SPA, header yang sama). Impor repo di Netlify, lalu isi `SITE_URL` di **Site configuration → Environment variables**. Netlify mengisi variabel `URL` otomatis, jadi `SITE_URL` boleh dikosongkan kalau memakai domain utama situs.
+`netlify.toml` sudah disiapkan (build, header yang sama; 404.html dipakai otomatis). Impor repo di Netlify, lalu isi `SITE_URL` di **Site configuration → Environment variables**. Netlify mengisi variabel `URL` otomatis, jadi `SITE_URL` boleh dikosongkan kalau memakai domain utama situs.
 
 ## Kompatibilitas browser
 
