@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Logo from '../components/Logo';
 import Icon from '../components/Icon';
 import PrivacyNote from '../components/PrivacyNote';
@@ -72,6 +72,10 @@ export default function Booth() {
   const abortRef = useRef<AbortController | null>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const uploadTarget = useRef<number | null>(null);
+  const savedRef = useRef(true);
+  const onSavedChange = useCallback((v: boolean) => {
+    savedRef.current = v;
+  }, []);
 
   const shooting = phase === 'shooting';
   const cameraLive = camera.status === 'ready' && videoReady;
@@ -246,7 +250,8 @@ export default function Booth() {
     return () => window.removeEventListener('keydown', onKey);
   }, [shooting, phase, cameraLive, cancel, startFull]);
 
-  const filled = shots.filter(Boolean).length;
+  const doneShots = useMemo(() => shots.filter((s): s is Shot => s !== null), [shots]);
+  const filled = doneShots.length;
   const missing = shots.length - filled;
 
   return (
@@ -257,7 +262,15 @@ export default function Booth() {
         </a>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Logo className="h-8 w-auto" />
-          <Link to="/" className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold hover:bg-cloud">
+          <Link
+            to="/"
+            onClick={(e) => {
+              if (phase === 'editor' && !savedRef.current && !window.confirm('Strip ini belum di-download dan akan hilang. Yakin keluar?')) {
+                e.preventDefault();
+              }
+            }}
+            className="inline-flex min-h-11 items-center gap-2 rounded-full px-4 font-bold hover:bg-cloud"
+          >
             <Icon name="arrowLeft" size={20} />
             Keluar
           </Link>
@@ -267,7 +280,7 @@ export default function Booth() {
       <main id="konten" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 focus-visible:shadow-none focus-visible:outline-none sm:px-6 sm:py-8">
         {phase === 'editor' ? (
           <Editor
-            shots={shots.filter((s): s is Shot => s !== null)}
+            shots={doneShots}
             layout={layout}
             mirror={mirror}
             onMirrorChange={setMirror}
@@ -277,6 +290,7 @@ export default function Booth() {
             onRestart={restart}
             busy={busy}
             notice={notice}
+            onSavedChange={onSavedChange}
           />
         ) : (
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-8">
