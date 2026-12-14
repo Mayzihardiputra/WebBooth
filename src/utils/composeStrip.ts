@@ -3,6 +3,7 @@ import type { FilterConfig } from '../config/filters';
 import type { FrameStyle } from '../config/frames';
 import { drawFiltered, supportsCanvasFilter } from './canvasFilters';
 import { drawLogoMark, roundRect } from './drawLogo';
+import { drawDecor } from './stripDecor';
 
 /**
  * Penyusun strip foto di canvas.
@@ -37,25 +38,33 @@ export interface ComposeOptions {
 }
 
 /** Ukuran & posisi semua elemen strip, dalam piksel canvas. */
-export function stripGeometry(layout: LayoutConfig, hasCustomText: boolean, scale = 1) {
+export function stripGeometry(
+  layout: LayoutConfig,
+  hasCustomText: boolean,
+  scale = 1,
+  frame?: Pick<FrameStyle, 'padding' | 'header'>,
+) {
   const cols = layout.columns;
   const rows = Math.ceil(layout.shots / cols);
   // Satuan dasar: 1 untuk strip 1 kolom 960px. Grid lebih lebar → elemen ikut membesar.
   const u = ((layout.frame.width * cols) / 960) * scale;
   const fw = Math.round(layout.frame.width * scale);
   const fh = Math.round(layout.frame.height * scale);
-  const pad = Math.round(48 * u);
+  // Tema musiman bisa memberi margin lebih lebar dan pita dekorasi di atas foto.
+  const pad = Math.round((frame?.padding ?? 48) * u);
+  const top = pad + Math.round((frame?.header ?? 0) * u);
   const gap = Math.round(24 * u);
   const footer = Math.round((hasCustomText ? 214 : 150) * u);
   const width = pad * 2 + cols * fw + (cols - 1) * gap;
-  const height = pad + rows * fh + (rows - 1) * gap + footer;
+  const footerTop = top + rows * fh + (rows - 1) * gap;
+  const height = footerTop + footer;
   const slots = Array.from({ length: layout.shots }, (_, i) => ({
     x: pad + (i % cols) * (fw + gap),
-    y: pad + Math.floor(i / cols) * (fh + gap),
+    y: top + Math.floor(i / cols) * (fh + gap),
     w: fw,
     h: fh,
   }));
-  return { u, width, height, pad, gap, footerTop: pad + rows * fh + (rows - 1) * gap, footer, slots, radius: Math.round(18 * u) };
+  return { u, width, height, pad, top, gap, footerTop, footer, slots, radius: Math.round(18 * u) };
 }
 
 /**
@@ -178,7 +187,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, g: ReturnType<typeof stripGeo
 /** Susun strip lengkap ke `canvas` (ukurannya diatur ulang di sini). */
 export function composeStrip(canvas: HTMLCanvasElement, o: ComposeOptions) {
   const scale = o.scale ?? 1;
-  const g = stripGeometry(o.layout, Boolean(o.customText?.trim()), scale);
+  const g = stripGeometry(o.layout, Boolean(o.customText?.trim()), scale, o.frame);
   canvas.width = g.width;
   canvas.height = g.height;
   const ctx = canvas.getContext('2d')!;
@@ -186,6 +195,8 @@ export function composeStrip(canvas: HTMLCanvasElement, o: ComposeOptions) {
   ctx.imageSmoothingQuality = 'high';
 
   drawBackground(ctx, o.frame, g.width, g.height);
+  // Seed sama untuk pratinjau & download → ornamen berada di posisi yang sama persis.
+  if (o.frame.decor) drawDecor(ctx, g, o.frame.decor, `${o.frame.id}:${o.layout.id}`, o.frame.background);
 
   g.slots.forEach((slot, i) => {
     const photo = o.photos[i];

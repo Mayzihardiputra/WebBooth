@@ -49,11 +49,14 @@ export default function Editor({ shots, layout, mirror, onMirrorChange, cameraUs
   const filter = getFilter(filterId);
   const frame = getFrame(frameId);
   const dateText = formatTanggal(date);
+  // Tema musiman punya ucapan otomatis; teks yang diketik pengguna selalu didahulukan.
+  const themeText = frame.headline?.(date) ?? '';
+  const footerText = customText.trim() || themeText;
   const aspect = layout.frame.width / layout.frame.height;
 
   const options = useMemo<ComposeOptions>(
-    () => ({ photos: shots, layout, filter, frame, mirror, dateText, customText: customText.trim() }),
-    [shots, layout, filter, frame, mirror, dateText, customText],
+    () => ({ photos: shots, layout, filter, frame, mirror, dateText, customText: footerText }),
+    [shots, layout, filter, frame, mirror, dateText, footerText],
   );
 
   // Setiap perubahan berarti hasil terbaru belum disimpan.
@@ -138,7 +141,7 @@ export default function Editor({ shots, layout, mirror, onMirrorChange, cameraUs
   };
 
   const previewLabel = `Pratinjau strip foto: ${shots.length} foto, ${layout.label}, filter ${filter.label}, frame ${frame.label}${
-    customText.trim() ? `, teks "${customText.trim()}"` : ''
+    footerText ? `, teks "${footerText}"` : ''
   }, tanggal ${dateText}`;
 
   const downloadButtons = (compact = false) => (
@@ -215,7 +218,7 @@ export default function Editor({ shots, layout, mirror, onMirrorChange, cameraUs
         </section>
 
         <section className="card space-y-5">
-          <FramePicker value={frameId} onChange={setFrameId} />
+          <FramePicker value={frameId} onChange={setFrameId} preview={{ photos: shots, layout, filter, mirror, date, dateText }} />
           <div>
             <label htmlFor="teks-custom" className="text-lg font-extrabold">
               Teks di bawah strip <span className="text-sm font-semibold text-ink-muted">(opsional)</span>
@@ -226,14 +229,17 @@ export default function Editor({ shots, layout, mirror, onMirrorChange, cameraUs
               value={customText}
               maxLength={CUSTOM_TEXT_MAX}
               onChange={(e) => setCustomText(e.target.value.slice(0, CUSTOM_TEXT_MAX))}
-              placeholder="Mis. Ulang tahun Sasa ke-20"
+              placeholder={themeText || 'Mis. Ulang tahun Sasa ke-20'}
               autoComplete="off"
               enterKeyHint="done"
               aria-describedby="teks-custom-info"
               className="mt-2 min-h-12 w-full rounded-2xl border-2 border-navy/15 bg-white px-4 text-base font-semibold placeholder:text-ink-muted/70 focus:border-navy"
             />
             <p id="teks-custom-info" className="mt-1.5 flex justify-between gap-3 text-sm text-ink-muted">
-              <span>Tanggal otomatis: {dateText}</span>
+              <span>
+                Tanggal otomatis: {dateText}
+                {themeText ? <span className="block">Kosongkan untuk ucapan tema: “{themeText}”</span> : null}
+              </span>
               <span aria-live="polite">
                 {customText.length}/{CUSTOM_TEXT_MAX}
               </span>

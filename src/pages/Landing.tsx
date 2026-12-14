@@ -6,7 +6,7 @@ import { Link } from '../router/Router';
 import { SITE } from '../config/site';
 import { LAYOUTS } from '../config/layouts';
 import { FILTERS, getFilter, toCssFilter } from '../config/filters';
-import { FRAMES, getFrame } from '../config/frames';
+import { BASIC_FRAMES, SEASONAL_FRAMES, getFrame, isInSeason } from '../config/frames';
 
 /* ---------------------------------------------------------------- */
 
@@ -38,15 +38,30 @@ function HeroArt() {
   );
 }
 
+/** Badge "edisi musiman" yang hanya muncul saat ada tema yang sedang musim (mis. Natal & Tahun Baru). */
+function SeasonBadge() {
+  const hot = SEASONAL_FRAMES.filter((f) => isInSeason(f, new Date()));
+  if (hot.length === 0) return null;
+  return (
+    <Link to="/booth" className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-1.5 text-sm font-bold text-white hover:bg-navy-soft">
+      <Icon name="sparkles" size={18} className="text-sun" />
+      Baru: edisi {hot.map((f) => f.label).join(' & ')}
+    </Link>
+  );
+}
+
 function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-10 pb-16 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pt-16 md:pb-24">
         <div>
-          <p className="eyebrow">
-            <Icon name="camera" size={18} />
-            Photobooth online, langsung di browser
-          </p>
+          <div className="flex flex-wrap gap-2">
+            <p className="eyebrow">
+              <Icon name="camera" size={18} />
+              Photobooth online, langsung di browser
+            </p>
+            <SeasonBadge />
+          </div>
           <h1 className="mt-5 text-[2.6rem] leading-[1.05] sm:text-6xl">
             Bikin strip foto seru, <span className="text-pink">tanpa ribet.</span>
           </h1>
@@ -145,12 +160,20 @@ function Features() {
           </article>
           <article className="card">
             <span className="grid size-12 place-items-center rounded-full bg-sun-soft"><Icon name="palette" /></span>
-            <h3 className="mt-4 text-xl">Frame warna</h3>
+            <h3 className="mt-4 text-xl">Frame warna &amp; edisi musiman</h3>
             <p className="mt-2 text-ink-muted">Putih, navy, pink, kuning, atau titik-titik. Plus tanggal otomatis dan teks custom.</p>
             <ul className="mt-4 flex flex-wrap gap-3" aria-label="Warna frame tersedia">
-              {FRAMES.map((f) => (
+              {BASIC_FRAMES.map((f) => (
                 <li key={f.id} className="flex items-center gap-2 text-sm font-semibold">
                   <span className="size-7 rounded-full ring-2 ring-navy/15" style={{ background: f.swatch }} aria-hidden="true" />
+                  {f.label}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm font-bold">Edisi musiman, lengkap dengan ornamen dan ucapan otomatis:</p>
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Edisi musiman tersedia">
+              {SEASONAL_FRAMES.map((f) => (
+                <li key={f.id} className="rounded-full bg-cloud px-3 py-1 text-sm font-semibold">
                   {f.label}
                 </li>
               ))}

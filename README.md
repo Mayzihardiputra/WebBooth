@@ -17,6 +17,7 @@ WebBooth adalah photobooth online yang berjalan sepenuhnya di browser. Pengguna 
 - **Retake per frame** tanpa mengulang semuanya, atau ganti satu frame dari galeri.
 - **Mirror**: preview selalu dicerminkan; hasil akhir mengikuti toggle.
 - **Editor**: 6 filter (Normal, Hitam Putih, Vintage, Hangat, Dingin, Cerah), 5 warna frame (putih, navy, pink, kuning, titik-titik), logo kecil + tanggal otomatis ("15 Des 2026"), teks custom maks. 30 karakter.
+- **Edisi musiman**: Natal, Tahun Baru, Imlek, Valentine, Lebaran, dan 17 Agustus. Tiap tema punya ornamen yang digambar langsung di canvas (salju, lampu hias, kembang api, lampion, ketupat, bendera, konfeti, hati) dan ucapan otomatis (mis. "Selamat Tahun Baru 2027", "Dirgahayu RI ke-81") yang bisa ditimpa teks custom. Tema yang sedang musim diberi badge "Lagi musim" dan muncul paling depan.
 - **Download PNG/JPG** resolusi penuh (strip 3 = 1056×2406 px, frame 960×720 tanpa upscale), nama file `webbooth-YYYYMMDD-HHMMSS.png`.
 - **Bagikan** gambar langsung via Web Share API (tombol disembunyikan kalau browser tidak bisa berbagi file).
 - **PWA**: bisa di-"Add to Home Screen", tetap terbuka saat offline.
@@ -84,6 +85,7 @@ Cukup tambah entri data, tanpa mengubah logika:
 - **Layout** → `src/config/layouts.ts` (`shots`, `columns`, ukuran `frame` dalam px).
 - **Filter** → `src/config/filters.ts` (urutan fungsi `grayscale`, `sepia`, `saturate`, `contrast`, `brightness`, `hue-rotate`, plus `tint` opsional). Fungsi yang sama otomatis dipakai di fallback Safari.
 - **Warna frame** → `src/config/frames.ts` (warna latar, pola titik opsional, warna teks & ikon logo).
+- **Tema musiman** → juga di `src/config/frames.ts` dengan `kind: 'seasonal'`. Isi `decor` (gabungan ornamen tebar `scatter` dan satu pita atas: `lights`, `fireworks`, `lanterns`, `crescent`, atau `bunting`), `headline` untuk ucapan otomatis, dan `season` (rentang tanggal) kalau perayaannya bertanggal tetap. Imlek & Lebaran mengikuti kalender bulan, jadi tidak diberi rentang otomatis. Penggambarnya ada di `src/utils/stripDecor.ts`; posisi ornamen memakai seed tetap supaya pratinjau dan file download identik.
 
 ## Brand
 
