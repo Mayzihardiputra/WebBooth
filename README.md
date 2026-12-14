@@ -11,7 +11,7 @@ WebBooth adalah photobooth online yang berjalan sepenuhnya di browser. Pengguna 
 
 - **Kamera depan** lewat `getUserMedia` (ideal 1280x720), dengan pesan error yang jelas untuk izin ditolak, kamera tidak ditemukan, kamera dipakai aplikasi lain, browser tidak mendukung, halaman bukan HTTPS, dan kamera terputus.
 - **Fallback upload foto** dari perangkat kalau kamera tidak bisa dipakai (EXIF orientasi dihormati, foto besar diperkecil).
-- **Layout**: strip 3 frame (default), strip 4 frame, grid 2x2, grid 3x3 (9 foto, kotak 640 px).
+- **Layout**: strip 3 frame (default), strip 4 frame, grid 2x2, grid 2x3 (6 foto, 2 kolom × 3 baris).
 - **Hitung mundur** 3/5/10 detik, efek flash, bunyi shutter (bisa dimatikan), thumbnail per frame.
 - **Shortcut**: `Spasi` untuk mulai, `Esc` untuk batal.
 - **Retake per frame** tanpa mengulang semuanya, atau ganti satu frame dari galeri.

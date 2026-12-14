@@ -43,14 +43,13 @@ export const LAYOUTS = [
     frame: { width: 720, height: 720 },
   },
   {
-    // 640px per kotak: crop persegi dari kamera 720p (720x720) sedikit diperkecil, jadi tetap tajam,
-    // dan hasil akhirnya ~2,1k x 2,4k px, masih ringan untuk di-download dan dibagikan.
-    id: 'grid-3x3',
-    label: 'Grid 3x3',
-    description: '9 foto kotak',
-    shots: 9,
-    columns: 3,
-    frame: { width: 640, height: 640 },
+    // 2 kolom x 3 baris: 6 foto kotak, hasil akhir tegak (~1,6k x 2,5k px).
+    id: 'grid-2x3',
+    label: 'Grid 2x3',
+    description: '6 foto kotak, 2 kolom 3 baris',
+    shots: 6,
+    columns: 2,
+    frame: { width: 720, height: 720 },
   },
 ] as const satisfies readonly LayoutConfig[];
 

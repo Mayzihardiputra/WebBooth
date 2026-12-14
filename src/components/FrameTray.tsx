@@ -16,7 +16,7 @@ interface Props {
 /** Deretan thumbnail hasil foto, sesuai urutan frame di strip. */
 export default function FrameTray({ shots, aspect, mirror, activeIndex = null, selectedIndex = null, onSelect, className = '' }: Props) {
   const filled = shots.filter(Boolean).length;
-  // Sampai 5 foto: satu baris. Lebih dari itu (grid 3x3): dua baris supaya thumbnail tidak terlalu kecil.
+  // Sampai 5 foto: satu baris. Lebih dari itu (mis. grid 2x3): dua baris supaya thumbnail tidak terlalu kecil.
   const cols = shots.length <= 5 ? shots.length : Math.ceil(shots.length / 2);
   return (
     <div className={className}>
