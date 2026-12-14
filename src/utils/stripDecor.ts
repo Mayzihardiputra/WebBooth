@@ -377,6 +377,63 @@ function bunting(ctx: CanvasRenderingContext2D, g: DecorGeometry, spec: Extract<
   }
 }
 
+function balloons(ctx: CanvasRenderingContext2D, g: DecorGeometry, spec: Extract<DecorSpec, { kind: 'balloons' }>, rand: () => number) {
+  const { u, width } = g;
+  const count = bandCount(g, 150, 6);
+  const rx = 40 * u;
+  const ry = 50 * u;
+  const step = width / count;
+  for (let i = 0; i < count; i++) {
+    const cx = step * (i + 0.5) + (rand() - 0.5) * step * 0.3;
+    // Tinggi selang-seling supaya terlihat melayang, bukan berbaris.
+    const cy = g.top * (i % 2 ? 0.36 : 0.5) + (rand() - 0.5) * 12 * u;
+    const tilt = (rand() - 0.5) * 0.35;
+    const color = spec.colors[i % spec.colors.length];
+    const knotY = cy + ry;
+
+    // Tali bergelombang sampai ke tepi foto.
+    ctx.strokeStyle = spec.string;
+    ctx.lineWidth = 2.5 * u;
+    ctx.beginPath();
+    ctx.moveTo(cx, knotY + 6 * u);
+    const end = g.top - 4 * u;
+    const wave = 10 * u;
+    const mid = (knotY + end) / 2;
+    ctx.bezierCurveTo(cx + wave, (knotY + mid) / 2, cx - wave, (mid + end) / 2, cx + (rand() - 0.5) * 8 * u, end);
+    ctx.stroke();
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(tilt);
+    // Badan balon: elips sedikit meruncing ke bawah.
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, -ry);
+    ctx.bezierCurveTo(rx * 1.35, -ry, rx * 1.1, ry * 0.75, 0, ry);
+    ctx.bezierCurveTo(-rx * 1.1, ry * 0.75, -rx * 1.35, -ry, 0, -ry);
+    ctx.fill();
+    // Garis tepi tipis supaya balon putih tetap terlihat di latar terang.
+    ctx.strokeStyle = 'rgba(30,27,58,0.18)';
+    ctx.lineWidth = 2 * u;
+    ctx.stroke();
+    // Simpul
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(0, ry - 2 * u);
+    ctx.lineTo(-7 * u, ry + 9 * u);
+    ctx.lineTo(7 * u, ry + 9 * u);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Kilau
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.beginPath();
+    ctx.ellipse(-rx * 0.4, -ry * 0.38, rx * 0.16, ry * 0.26, -0.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 /* ------------------------------------------------------------------ */
 
 /** Gambar semua dekorasi tema (dipanggil setelah latar, sebelum foto & teks). */
@@ -402,6 +459,9 @@ export function drawDecor(ctx: CanvasRenderingContext2D, g: DecorGeometry, specs
         break;
       case 'bunting':
         bunting(ctx, g, spec);
+        break;
+      case 'balloons':
+        balloons(ctx, g, spec, rand);
         break;
     }
     ctx.restore();

@@ -19,7 +19,9 @@ export type DecorSpec =
   /** Bulan sabit + ketupat bergantung di pita atas (Lebaran). */
   | { kind: 'crescent'; color: string; ketupat: string; weave: string }
   /** Bendera segitiga berjuntai di pita atas (17 Agustus). */
-  | { kind: 'bunting'; colors: readonly string[]; outline: string };
+  | { kind: 'bunting'; colors: readonly string[]; outline: string }
+  /** Balon bertali di pita atas (Ulang Tahun). */
+  | { kind: 'balloons'; colors: readonly string[]; string: string };
 
 export interface FrameStyle {
   id: string;
@@ -74,7 +76,25 @@ export const FRAMES = [
     swatch: `radial-gradient(circle, ${SUN} 22%, transparent 24%) 0 0 / 10px 10px, ${NAVY}`,
   },
 
-  /* ---------------- Edisi musiman ---------------- */
+  /* ---------------- Edisi musiman & perayaan ---------------- */
+  {
+    // Tanpa `season`: ulang tahun bisa kapan saja.
+    id: 'ulang-tahun',
+    label: 'Ulang Tahun',
+    kind: 'seasonal',
+    background: SUN,
+    text: NAVY,
+    muted: '#3A3560',
+    swatch: SUN,
+    padding: 72,
+    header: 170,
+    decor: [
+      { kind: 'scatter', item: 'confetti', colors: [PINK, NAVY, WHITE, SKY], count: 70, size: [11, 18] },
+      { kind: 'scatter', item: 'sparkle', colors: [WHITE], count: 20, size: [9, 15] },
+      { kind: 'balloons', colors: [PINK, NAVY, WHITE, SKY], string: NAVY },
+    ],
+    headline: () => 'Selamat Ulang Tahun',
+  },
   {
     id: 'natal',
     label: 'Natal',
