@@ -44,7 +44,6 @@ function SeasonBadge() {
   if (hot.length === 0) return null;
   return (
     <Link to="/booth" className="inline-flex items-center gap-2 rounded-full bg-navy px-4 py-1.5 text-sm font-bold text-white hover:bg-navy-soft">
-      <Icon name="sparkles" size={18} className="text-sun" />
       Baru: edisi {hot.map((f) => f.label).join(' & ')}
     </Link>
   );
