@@ -32,7 +32,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-white/70 sm:px-6">
-          © {year} WebBooth. Dibuat dengan HTML, Canvas, dan sedikit gaya.
+          © {year} WebBooth
         </p>
       </div>
     </footer>
