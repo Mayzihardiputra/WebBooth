@@ -141,7 +141,7 @@ function Features() {
           <article className="card">
             <span className="grid size-12 place-items-center rounded-full bg-sun-soft"><Icon name="layout" /></span>
             <h3 className="mt-4 text-xl">Pilihan layout</h3>
-            <p className="mt-2 text-ink-muted">Strip 3 frame yang klasik, strip 4 frame, atau grid 2x2.</p>
+            <p className="mt-2 text-ink-muted">Strip 3 frame yang klasik, strip 4 frame, grid 2x2, atau grid 3x3 untuk 9 foto.</p>
             <ul className="mt-4 flex flex-wrap gap-2" aria-label="Layout tersedia">
               {LAYOUTS.map((l) => (
                 <li key={l.id} className="rounded-full bg-cloud px-3 py-1 text-sm font-semibold">{l.label}</li>

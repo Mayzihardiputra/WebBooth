@@ -16,12 +16,14 @@ interface Props {
 /** Deretan thumbnail hasil foto, sesuai urutan frame di strip. */
 export default function FrameTray({ shots, aspect, mirror, activeIndex = null, selectedIndex = null, onSelect, className = '' }: Props) {
   const filled = shots.filter(Boolean).length;
+  // Sampai 5 foto: satu baris. Lebih dari itu (grid 3x3): dua baris supaya thumbnail tidak terlalu kecil.
+  const cols = shots.length <= 5 ? shots.length : Math.ceil(shots.length / 2);
   return (
     <div className={className}>
       <p className="sr-only" aria-live="polite">
         {filled} dari {shots.length} foto sudah diambil
       </p>
-      <ol className="grid gap-2 sm:gap-3" style={{ gridTemplateColumns: `repeat(${shots.length}, minmax(0, 1fr))` }}>
+      <ol className="grid gap-2 sm:gap-3" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {shots.map((shot, i) => {
           const active = activeIndex === i;
           const selected = selectedIndex === i;

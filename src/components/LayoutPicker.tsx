@@ -3,7 +3,8 @@ import { LAYOUTS, type LayoutConfig, type LayoutId } from '../config/layouts';
 /** Diagram mini layout (digambar dari data config). */
 function LayoutDiagram({ layout, active }: { layout: LayoutConfig; active: boolean }) {
   const rows = Math.ceil(layout.shots / layout.columns);
-  const fw = layout.columns === 1 ? 26 : 16;
+  // Lebar kotak mengecil sesuai jumlah kolom supaya semua diagram kira-kira sama besar.
+  const fw = layout.columns === 1 ? 26 : layout.columns === 2 ? 16 : 11;
   const fh = (fw * layout.frame.height) / layout.frame.width;
   const pad = 4;
   const gap = 3;
@@ -39,7 +40,7 @@ export default function LayoutPicker({
   return (
     <fieldset disabled={disabled} className="disabled:opacity-50">
       <legend className="font-extrabold">Layout</legend>
-      <div className="mt-3 grid grid-cols-3 gap-2">
+      <div className="mt-3 grid grid-cols-2 gap-2 min-[420px]:grid-cols-4">
         {LAYOUTS.map((l) => {
           const active = l.id === value;
           return (
