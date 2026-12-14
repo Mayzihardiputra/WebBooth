@@ -11,3 +11,4 @@ dev-dist
 .DS_Store
 lighthouse-*.json
 lighthouse-*.html
+.claude/
