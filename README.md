@@ -2,6 +2,8 @@
 
 **Pose. Klik. Download.**
 
+Live: https://webbooth-ten.vercel.app
+
 WebBooth adalah photobooth online yang berjalan sepenuhnya di browser. Pengguna membuka kamera, berpose saat hitung mundur, lalu WebBooth mengambil beberapa foto otomatis dan menyusunnya menjadi strip foto ala photobooth yang bisa langsung di-download.
 
 > Foto kamu tidak pernah meninggalkan perangkatmu.
