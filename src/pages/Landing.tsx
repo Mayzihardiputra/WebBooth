@@ -6,7 +6,7 @@ import { Link } from '../router/Router';
 import { SITE } from '../config/site';
 import { LAYOUTS } from '../config/layouts';
 import { FILTERS, getFilter, toCssFilter } from '../config/filters';
-import { BASIC_FRAMES, SEASONAL_FRAMES, getFrame, isInSeason } from '../config/frames';
+import { BASIC_FRAMES, SEASONAL_FRAMES, THEME_FRAMES, getFrame, isInSeason } from '../config/frames';
 
 /* ---------------------------------------------------------------- */
 
@@ -170,9 +170,9 @@ function Features() {
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-sm font-bold">Edisi musiman, lengkap dengan ornamen dan ucapan otomatis:</p>
-            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Edisi musiman tersedia">
-              {SEASONAL_FRAMES.map((f) => (
+            <p className="mt-5 text-sm font-bold">Tema spesial, dari gaya film retro sampai edisi musiman:</p>
+            <ul className="mt-2 flex flex-wrap gap-2" aria-label="Tema spesial tersedia">
+              {THEME_FRAMES.map((f) => (
                 <li key={f.id} className="rounded-full bg-cloud px-3 py-1 text-sm font-semibold">
                   {f.label}
                 </li>

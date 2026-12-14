@@ -42,7 +42,7 @@ export function stripGeometry(
   layout: LayoutConfig,
   hasCustomText: boolean,
   scale = 1,
-  frame?: Pick<FrameStyle, 'padding' | 'header'>,
+  frame?: Pick<FrameStyle, 'padding' | 'header' | 'radius'>,
 ) {
   const cols = layout.columns;
   const rows = Math.ceil(layout.shots / cols);
@@ -64,7 +64,7 @@ export function stripGeometry(
     w: fw,
     h: fh,
   }));
-  return { u, width, height, pad, top, gap, footerTop, footer, slots, radius: Math.round(18 * u) };
+  return { u, width, height, pad, top, gap, footerTop, footer, slots, radius: Math.round((frame?.radius ?? 18) * u) };
 }
 
 /**
@@ -196,7 +196,7 @@ export function composeStrip(canvas: HTMLCanvasElement, o: ComposeOptions) {
 
   drawBackground(ctx, o.frame, g.width, g.height);
   // Seed sama untuk pratinjau & download → ornamen berada di posisi yang sama persis.
-  if (o.frame.decor) drawDecor(ctx, g, o.frame.decor, `${o.frame.id}:${o.layout.id}`, o.frame.background);
+  if (o.frame.decor) drawDecor(ctx, g, o.frame.decor, `${o.frame.id}:${o.layout.id}`, o.frame.background, STRIP_FONT);
 
   g.slots.forEach((slot, i) => {
     const photo = o.photos[i];

@@ -21,13 +21,15 @@ export type DecorSpec =
   /** Bendera segitiga berjuntai di pita atas (17 Agustus). */
   | { kind: 'bunting'; colors: readonly string[]; outline: string }
   /** Balon bertali di pita atas (Ulang Tahun). */
-  | { kind: 'balloons'; colors: readonly string[]; string: string };
+  | { kind: 'balloons'; colors: readonly string[]; string: string }
+  /** Lubang sprocket + cetakan tepi film (nama stok & nomor frame) di margin kiri-kanan. */
+  | { kind: 'film'; hole: string; print: string; label: string };
 
 export interface FrameStyle {
   id: string;
   label: string;
-  /** 'basic' = warna polos/pola; 'seasonal' = edisi musiman dengan dekorasi. */
-  kind: 'basic' | 'seasonal';
+  /** 'basic' = warna polos/pola; 'style' = gaya khusus sepanjang tahun; 'seasonal' = edisi musiman/perayaan. */
+  kind: 'basic' | 'style' | 'seasonal';
   /** Warna latar strip. */
   background: string;
   /** Pola opsional di atas latar. */
@@ -40,6 +42,8 @@ export interface FrameStyle {
   swatch: string;
   /** Margin sekeliling foto dalam u (default 48). Tema musiman memberi ruang lebih untuk ornamen. */
   padding?: number;
+  /** Radius sudut foto dalam u (default 18). */
+  radius?: number;
   /** Tinggi pita dekorasi di atas foto dalam u (default 0). */
   header?: number;
   decor?: readonly DecorSpec[];
@@ -74,6 +78,20 @@ export const FRAMES = [
     text: WHITE,
     muted: '#D9D6F0',
     swatch: `radial-gradient(circle, ${SUN} 22%, transparent 24%) 0 0 / 10px 10px, ${NAVY}`,
+  },
+
+  /* ---------------- Gaya khusus ---------------- */
+  {
+    id: 'film',
+    label: 'Film Retro',
+    kind: 'style',
+    background: '#161412',
+    text: '#F4EFE6',
+    muted: '#A8A196',
+    swatch: '#161412',
+    padding: 92,
+    radius: 4,
+    decor: [{ kind: 'film', hole: '#EFE8DA', print: '#F2A33A', label: 'WEBBOOTH 400' }],
   },
 
   /* ---------------- Edisi musiman & perayaan ---------------- */
@@ -204,7 +222,10 @@ export function getFrame(id: string): FrameStyle {
 export const isFrameId = (v: unknown): v is FrameId => FRAMES.some((f) => f.id === v);
 
 export const BASIC_FRAMES: readonly FrameStyle[] = FRAMES.filter((f) => f.kind === 'basic');
+export const STYLE_FRAMES: readonly FrameStyle[] = FRAMES.filter((f) => f.kind === 'style');
 export const SEASONAL_FRAMES: readonly FrameStyle[] = FRAMES.filter((f) => f.kind === 'seasonal');
+/** Semua tema berdekorasi (gaya khusus + musiman), untuk pemilih berpratinjau. */
+export const THEME_FRAMES: readonly FrameStyle[] = [...STYLE_FRAMES, ...SEASONAL_FRAMES];
 
 /** true kalau `date` berada dalam rentang musim frame (rentang boleh melewati akhir tahun). */
 export function isInSeason(frame: FrameStyle, date: Date): boolean {

@@ -434,10 +434,75 @@ function balloons(ctx: CanvasRenderingContext2D, g: DecorGeometry, spec: Extract
   }
 }
 
+/** Teks kecil diputar 90° (seperti cetakan di tepi film). dir 1 = dibaca atas→bawah, -1 = bawah→atas. */
+function edgeText(ctx: CanvasRenderingContext2D, text: string, x: number, y: number, dir: 1 | -1) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate((dir * Math.PI) / 2);
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+function film(ctx: CanvasRenderingContext2D, g: DecorGeometry, spec: Extract<DecorSpec, { kind: 'film' }>, font: string) {
+  const { u, width, height, pad } = g;
+
+  // Lubang sprocket di kedua sisi, sepanjang strip, diratakan ke tengah.
+  const hw = 30 * u;
+  const hh = 21 * u;
+  const step = 46 * u;
+  const n = Math.floor((height - 12 * u) / step);
+  const y0 = (height - (n - 1) * step) / 2;
+  const holeX = pad * 0.36;
+  ctx.fillStyle = spec.hole;
+  for (let i = 0; i < n; i++) {
+    const y = y0 + i * step - hh / 2;
+    for (const cx of [holeX, width - holeX]) {
+      ctx.beginPath();
+      ctx.roundRect?.(cx - hw / 2, y, hw, hh, 5 * u);
+      if (!ctx.roundRect) ctx.rect(cx - hw / 2, y, hw, hh);
+      ctx.fill();
+    }
+  }
+
+  // Cetakan tepi: nama stok di kiri, nomor frame di kanan (hanya di kolom terluar).
+  const left = Math.min(...g.slots.map((s) => s.x));
+  const right = Math.max(...g.slots.map((s) => s.x + s.w));
+  const size = 17 * u;
+  const printX = pad * 0.79;
+  ctx.fillStyle = spec.print;
+  ctx.font = `800 ${size}px ${font}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  g.slots.forEach((s, i) => {
+    if (s.x === left) edgeText(ctx, spec.label, printX, s.y + s.h / 2, -1);
+    if (s.x + s.w === right) {
+      const x = width - printX;
+      edgeText(ctx, String(i + 1), x, s.y + s.h * 0.16, 1);
+      edgeText(ctx, `${i + 1}A`, x, s.y + s.h * 0.62, 1);
+      // Segitiga penanda frame (menunjuk ke bawah, arah film berjalan).
+      const ty = s.y + s.h * 0.4;
+      const t = 7 * u;
+      ctx.beginPath();
+      ctx.moveTo(x - t, ty - t);
+      ctx.lineTo(x + t, ty - t);
+      ctx.lineTo(x, ty + t);
+      ctx.closePath();
+      ctx.fill();
+    }
+  });
+}
+
 /* ------------------------------------------------------------------ */
 
 /** Gambar semua dekorasi tema (dipanggil setelah latar, sebelum foto & teks). */
-export function drawDecor(ctx: CanvasRenderingContext2D, g: DecorGeometry, specs: readonly DecorSpec[], seed: string, background: string) {
+export function drawDecor(
+  ctx: CanvasRenderingContext2D,
+  g: DecorGeometry,
+  specs: readonly DecorSpec[],
+  seed: string,
+  background: string,
+  font: string,
+) {
   const rand = rng(hash(seed));
   for (const spec of specs) {
     ctx.save();
@@ -462,6 +527,9 @@ export function drawDecor(ctx: CanvasRenderingContext2D, g: DecorGeometry, specs
         break;
       case 'balloons':
         balloons(ctx, g, spec, rand);
+        break;
+      case 'film':
+        film(ctx, g, spec, font);
         break;
     }
     ctx.restore();

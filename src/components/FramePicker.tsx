@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BASIC_FRAMES, SEASONAL_FRAMES, isInSeason, type FrameId, type FrameStyle } from '../config/frames';
+import { BASIC_FRAMES, SEASONAL_FRAMES, STYLE_FRAMES, THEME_FRAMES, isInSeason, type FrameId, type FrameStyle } from '../config/frames';
 import type { FilterConfig } from '../config/filters';
 import type { LayoutConfig } from '../config/layouts';
 import { composeStrip, ensureStripFonts, stripGeometry, type StripPhoto } from '../utils/composeStrip';
@@ -18,9 +18,9 @@ const THUMB_WIDTH = 200;
 export default function FramePicker({ value, onChange, preview }: Props) {
   const { photos, layout, filter, mirror, date, dateText } = preview;
 
-  // Tema yang sedang musim ditaruh paling depan.
-  const seasonal = useMemo(
-    () => [...SEASONAL_FRAMES].sort((a, b) => Number(isInSeason(b, date)) - Number(isInSeason(a, date))),
+  // Gaya khusus selalu di depan, lalu edisi musiman (yang sedang musim lebih dulu).
+  const themes = useMemo(
+    () => [...STYLE_FRAMES, ...[...SEASONAL_FRAMES].sort((a, b) => Number(isInSeason(b, date)) - Number(isInSeason(a, date)))],
     [date],
   );
 
@@ -31,7 +31,7 @@ export default function FramePicker({ value, onChange, preview }: Props) {
     void ensureStripFonts().then(() => {
       if (cancelled) return;
       const next: Record<string, string> = {};
-      for (const f of SEASONAL_FRAMES) {
+      for (const f of THEME_FRAMES) {
         const headline = f.headline?.(date) ?? '';
         const scale = THUMB_WIDTH / stripGeometry(layout, Boolean(headline), 1, f).width;
         const c = composeStrip(document.createElement('canvas'), { photos, layout, filter, frame: f, mirror, dateText, customText: headline, scale });
@@ -77,10 +77,10 @@ export default function FramePicker({ value, onChange, preview }: Props) {
       </fieldset>
 
       <fieldset>
-        <legend className="text-lg font-extrabold">Edisi musiman</legend>
-        <p className="mt-1 text-sm text-ink-muted">Lengkap dengan ornamen dan ucapan otomatis.</p>
+        <legend className="text-lg font-extrabold">Tema spesial</legend>
+        <p className="mt-1 text-sm text-ink-muted">Gaya film retro, edisi musiman, dan perayaan. Lengkap dengan ornamen.</p>
         <div className="mt-3 grid grid-cols-3 gap-2">
-          {seasonal.map((f) => {
+          {themes.map((f) => {
             const active = f.id === value;
             const hot = isInSeason(f, date);
             return (
