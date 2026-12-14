@@ -24,9 +24,8 @@
 
   @keyframes pop {
     0% { transform: scale(1.6); opacity: 0; }
-    20% { transform: scale(1); opacity: 1; }
-    80% { transform: scale(0.92); opacity: 1; }
-    100% { transform: scale(0.8); opacity: 0; }
+    18% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(0.9); opacity: 1; }
   }
   @keyframes flash {
     0% { opacity: 0; }
@@ -107,4 +106,11 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Kartu pilihan berbasis <input type="radio"> tersembunyi: tampilkan fokus di kartunya. */
+.choice:has(input:focus-visible) {
+  outline: 3px solid var(--color-sun);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--color-navy);
 }
