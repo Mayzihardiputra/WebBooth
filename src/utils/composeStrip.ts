@@ -155,7 +155,7 @@ function drawFooter(ctx: CanvasRenderingContext2D, g: ReturnType<typeof stripGeo
 
   const brandY = custom ? areaTop + areaH * 0.7 : areaTop + areaH / 2;
   let x = (width - rowW) / 2;
-  drawLogoMark(ctx, x, brandY - markSize / 2, markSize, frame.mark);
+  drawLogoMark(ctx, x, brandY - markSize / 2, markSize);
   x += markSize + space;
   ctx.textAlign = 'left';
   ctx.fillStyle = frame.text;

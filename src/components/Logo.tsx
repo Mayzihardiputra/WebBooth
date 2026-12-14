@@ -1,13 +1,16 @@
 import { Link } from '../router/Router';
 
-/** Logo WebBooth (file SVG brand). Rasio 280x64. */
-export default function Logo({ dark = false, className = 'h-9 w-auto', asLink = true }: { dark?: boolean; className?: string; asLink?: boolean }) {
+/**
+ * Logo resmi WebBooth (public/brand, dari paket logo-webbooth.zip). Rasio 960x280,
+ * sudah termasuk ruang kosong 40 unit di tiap sisi; margin negatif kiri meratakan ikon dengan konten.
+ */
+export default function Logo({ dark = false, className = 'h-12 w-auto', asLink = true }: { dark?: boolean; className?: string; asLink?: boolean }) {
   const img = (
     <img
       src={dark ? '/brand/logo-primary-dark-bg.svg' : '/brand/logo-primary.svg'}
       alt="WebBooth"
-      width={280}
-      height={64}
+      width={960}
+      height={280}
       className={className}
     />
   );

@@ -27,14 +27,12 @@ function HeroArt() {
         />
       </div>
       {/* Kursor yang "mengklik" strip, seperti di logo */}
-      <svg viewBox="0 0 64 64" className="absolute right-[24%] bottom-[10%] w-[22%] animate-click">
-        <g stroke="#1E1B3A" strokeWidth="7" strokeLinecap="round">
-          <path d="M20 14 L13 8 M28 10 L27 1 M12 22 L3 21" />
-        </g>
-        <g stroke="#FFC83D" strokeWidth="4" strokeLinecap="round">
-          <path d="M20 14 L13 8 M28 10 L27 1 M12 22 L3 21" />
-        </g>
-        <path d="M24 18v30l8-7.5 5.6 12.8 5.8-2.6-5.6-12.4H49z" fill="#1E1B3A" stroke="#fff" strokeWidth="3" strokeLinejoin="round" />
+      <svg viewBox="-70 -70 200 250" className="absolute right-[22%] bottom-[8%] w-[20%] animate-click">
+        {/* Garis "klik" kuning (efek kursor) */}
+        <path d="M-14 -16 L-38 -40 M8 -22 L10 -54 M-22 6 L-54 6" stroke="#1E1B3A" strokeWidth="22" strokeLinecap="round" />
+        <path d="M-14 -16 L-38 -40 M8 -22 L10 -54 M-22 6 L-54 6" stroke="#FFC83D" strokeWidth="12" strokeLinecap="round" />
+        {/* Kursor resmi dari logo */}
+        <path d="M0 0V150L38 116L64 172L92 159L66 104H118Z" fill="#FFC83D" stroke="#1E1B3A" strokeWidth="11" strokeLinejoin="round" />
       </svg>
     </div>
   );

@@ -12,8 +12,6 @@ export interface FrameStyle {
   text: string;
   /** Warna teks sekunder (tanggal). */
   muted: string;
-  /** Warna ikon logo kecil di bawah strip. */
-  mark: { strip: string; frame: string; cursor: string; outline: string; burst: string };
   /** Warna contoh di tombol pilihan (boleh gradient/pola CSS). */
   swatch: string;
 }
@@ -30,7 +28,6 @@ export const FRAMES = [
     background: WHITE,
     text: NAVY,
     muted: '#4B4868',
-    mark: { strip: PINK, frame: WHITE, cursor: NAVY, outline: WHITE, burst: SUN },
     swatch: WHITE,
   },
   {
@@ -39,7 +36,6 @@ export const FRAMES = [
     background: NAVY,
     text: WHITE,
     muted: '#D9D6F0',
-    mark: { strip: PINK, frame: WHITE, cursor: WHITE, outline: NAVY, burst: SUN },
     swatch: NAVY,
   },
   {
@@ -48,7 +44,6 @@ export const FRAMES = [
     background: PINK,
     text: WHITE,
     muted: '#FFF0F4',
-    mark: { strip: WHITE, frame: PINK, cursor: NAVY, outline: WHITE, burst: SUN },
     swatch: PINK,
   },
   {
@@ -57,7 +52,6 @@ export const FRAMES = [
     background: SUN,
     text: NAVY,
     muted: '#3A3560',
-    mark: { strip: PINK, frame: WHITE, cursor: NAVY, outline: WHITE, burst: WHITE },
     swatch: SUN,
   },
   {
@@ -67,7 +61,6 @@ export const FRAMES = [
     pattern: { kind: 'dots', color: SUN, opacity: 0.35, radius: 0.007, spacing: 0.045 },
     text: WHITE,
     muted: '#D9D6F0',
-    mark: { strip: PINK, frame: WHITE, cursor: WHITE, outline: NAVY, burst: SUN },
     swatch: `radial-gradient(circle, ${SUN} 22%, transparent 24%) 0 0 / 10px 10px, ${NAVY}`,
   },
 ] as const satisfies readonly FrameStyle[];

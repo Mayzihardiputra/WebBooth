@@ -30,7 +30,7 @@ export default function Navbar() {
         Lewati ke konten
       </a>
       <nav aria-label="Navigasi utama" className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <Logo className="h-8 w-auto sm:h-9" />
+        <Logo className="-ml-2 h-13 w-auto sm:h-15" />
 
         <ul className="hidden items-center gap-1 md:flex">
           {LINKS.map((l) => (

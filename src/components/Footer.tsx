@@ -8,7 +8,7 @@ export default function Footer() {
     <footer className="bg-navy text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
-          <Logo dark className="h-9 w-auto" />
+          <Logo dark className="-ml-2.5 h-15 w-auto" />
           <p className="mt-4 text-lg font-extrabold text-sun">{SITE.tagline}</p>
           <p className="mt-2 max-w-sm text-white/80">
             Photobooth online yang jalan sepenuhnya di browser. {SITE.privacyNote}

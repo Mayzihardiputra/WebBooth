@@ -46,7 +46,7 @@ Script lain:
 | `npm run build` | Cek tipe (`tsc -b`) lalu build produksi ke `dist/` |
 | `npm run preview` | Sajikan hasil build di http://localhost:4173 |
 | `npm run typecheck` | Cek tipe TypeScript saja |
-| `npm run brand` | Buat ulang logo, favicon, ikon PWA, dan `og-image.png` |
+| `npm run brand` | Buat ulang ikon PWA dan `og-image.png` dari logo resmi di `brand/` |
 
 ### Penting: kamera hanya jalan di HTTPS atau localhost
 
@@ -60,9 +60,10 @@ Untuk mencoba di HP, pilih salah satu:
 ## Struktur folder
 
 ```
+brand/                    Paket logo resmi (sumber, tidak diubah)
 build/seoPlugin.ts        Plugin Vite: HTML per rute, sitemap.xml, robots.txt
-scripts/generate-brand.mjs Generator logo/ikon/og-image
-public/brand/             logo-primary.svg, logo-primary-dark-bg.svg, logo-icon.svg
+scripts/generate-brand.mjs Generator ikon PWA & og-image dari logo resmi
+public/brand/             Salinan SVG logo resmi yang dipakai situs
 public/                   favicon.ico, favicon-32.png, apple-touch-icon-180.png, pwa-*.png, og-image.png
 src/
   config/                 Data: layouts.ts, filters.ts, frames.ts, booth.ts, seo.ts, site.ts
@@ -86,19 +87,20 @@ Cukup tambah entri data, tanpa mengubah logika:
 
 ## Brand
 
-Logo mengikuti konsep "strip foto 3 frame yang diklik kursor". Warna: navy `#1E1B3A`, pink `#FF4F79`, kuning `#FFC83D`, putih. Font Plus Jakarta Sans.
+Logo resmi berasal dari paket `logo-webbooth.zip` dan disimpan utuh di folder `brand/` (termasuk `brand-preview.html`, varian mono, stacked, wordmark, dan PNG). Konsepnya strip foto 3 frame yang diklik kursor. Warna: navy `#1E1B3A`, pink `#FF4F79`, kuning `#FFC83D`, putih. Font Plus Jakarta Sans.
 
-Semua aset dibuat oleh `npm run brand` (teks diubah jadi path, jadi SVG tampil sama di mana pun). **Punya file logo resmi dari paket `logo-webbooth.zip`?** Timpa file di `public/brand/` dengan nama yang sama, lalu jalankan:
+Yang dipakai situs:
+- `public/brand/logo-primary.svg` di navbar, `logo-primary-dark-bg.svg` di latar gelap (footer), `logo-icon.svg` untuk ikon kecil. Semuanya salinan langsung dari `brand/`.
+- `public/favicon.ico`, `favicon-32.png`, dan `apple-touch-icon-180.png`, juga langsung dari paket.
+- Ikon kecil di bawah strip foto digambar ulang di canvas dari path `logo-icon.svg` ([src/utils/drawLogo.ts](src/utils/drawLogo.ts)), supaya file download tidak bergantung pada pemuatan SVG.
+
+Aset turunan dibuat dari logo resmi dengan:
 
 ```bash
-SKIP_LOGO=1 npm run brand          # macOS/Linux/Git Bash
+npm run brand
 ```
 
-```powershell
-$env:SKIP_LOGO=1; npm run brand    # PowerShell
-```
-
-Perintah ini hanya membuat ulang favicon, ikon PWA, dan `og-image.png` dari logo kamu.
+Perintah ini membuat `pwa-192.png`, `pwa-512.png`, `pwa-maskable-512.png` (ikon di zona aman, latar navy penuh), dan `og-image.png` (1200×630). File di `brand/` tidak pernah diubah. Kalau logo diperbarui, ganti file di `brand/`, salin ulang SVG/favicon ke `public/`, lalu jalankan `npm run brand`.
 
 ## Variabel environment
 
@@ -151,7 +153,6 @@ Ditargetkan untuk Chrome Android, Safari iOS 15+, dan Chrome/Edge/Firefox deskto
 
 - [ ] Isi `SITE_URL` dengan domain produksi, lalu redeploy.
 - [ ] Isi `contactEmail` di `src/config/site.ts` supaya halaman Privasi & Ketentuan punya kontak.
-- [ ] Ganti logo dengan file resmi kalau ada (lihat bagian Brand).
 - [ ] Uji langsung di iPhone (Safari) dan Android (Chrome): izin kamera, sesi foto, download, bagikan, Add to Home Screen.
 - [ ] Cek preview link di WhatsApp, Instagram DM, dan X.
 

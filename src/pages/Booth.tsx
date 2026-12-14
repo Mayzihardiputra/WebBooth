@@ -261,7 +261,7 @@ export default function Booth() {
           Lewati ke konten
         </a>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
-          <Logo className="h-8 w-auto" />
+          <Logo className="-ml-2 h-13 w-auto" />
           <Link
             to="/"
             onClick={(e) => {
