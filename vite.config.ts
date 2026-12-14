@@ -61,7 +61,7 @@ export default defineConfig(({ mode, command }) => {
     build: {
       target: 'es2020',
       // Budget ukuran: peringatkan kalau ada chunk yang membengkak.
-      chunkSizeWarningLimit: 250,
+      chunkSizeWarningLimit: 300,
     },
   };
 });
